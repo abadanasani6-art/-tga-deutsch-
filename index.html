@@ -320,7 +320,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#erg',U.map(u=>({Deutsch:t
 $('tourinfo').textContent='عم يتحمّل المحتوى…';
 fetch('inhalt.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{U=j;for(const u of U)ID[u.id]=u;heim();zeig('heim')}).catch(()=>{$('tourinfo').textContent='ما تحمّل المحتوى. سكّر الصفحة وافتحها مرة ثانية.'});
 }
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){const hatte=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hatte&&!R)location.reload()})}
 </script>
 </body>
 </html>
