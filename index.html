@@ -145,6 +145,7 @@ select{font:inherit;font-size:16px;min-height:46px;width:100%;border:1px solid v
 .urteil{position:sticky;bottom:0;background:var(--bg);border-top:3px solid var(--gut);padding-top:12px;display:grid;gap:6px}.urteil.f{border-color:var(--rot)}
 .urteil h3{color:var(--gut);font-size:19px}.urteil.f h3{color:var(--rot)}
 .sx summary{min-height:40px;display:flex;align-items:center;cursor:pointer;color:var(--blau);font-weight:500;font-size:15px}.sx p{background:light-dark(#fff6cc,#2e2a17);border-radius:8px;padding:10px 12px;line-height:1.8;margin:0 0 4px}
+.sub summary{min-height:40px;display:flex;align-items:center;cursor:pointer;color:var(--gut);font-weight:600;font-size:15px}.sub{border-inline-start:3px solid var(--gut);padding-inline-start:10px}.sz{padding:4px 0 8px;border-bottom:1px dashed var(--line)}
 .form{border-bottom:1px solid var(--line);padding-bottom:8px}.form small{font-size:14px;color:var(--mut)}
 nav{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:3;display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
 nav button{flex:1;max-width:200px;min-height:62px;font-size:14px;color:var(--mut);display:grid;justify-items:center;align-content:center;gap:2px}
@@ -213,12 +214,12 @@ const zeile=(s,c='')=>`<div class="z ${c}"><button class="sp" data-sag="${esc(s)
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sag]');if(b){e.stopPropagation();sag(b.dataset.sag)}},true);
 
 /* Inhalt einer Einheit */
-const saetze=u=>u.k==='s'?u.de.length:u.k==='v'?u.f.length:0;
+const saetze=u=>u.k==='s'?u.de.length+(u.u?u.u.length:0):u.k==='v'?u.f.length:0;
 const nomen=u=>u.a+' '+u.w;
 const titel=u=>u.k==='n'?nomen(u):u.k==='v'?u.o+' '+u.inf:u.de[0];
 function eintrag(u,auf){
  if(u.k==='n')return`<div class="e"><div class="z"><button class="sp" data-sag="${esc(nomen(u))}" aria-label="استمع">${SP}</button><span class="de" lang="de"><span class="art-${u.a}">${u.a}</span> ${esc(u.w)}</span></div><p>${esc(u.ar)}</p>${u.pl?`<div class="mut">${de(u.pl)}</div>`:''}</div>`;
- if(u.k==='s')return`<div class="e">${zeile(u.de[0])}<p>${esc(u.ar)}</p>${u.x?`<details class="sx"><summary>يعني شو؟ اشرحلي</summary><p>${esc(u.x)}</p></details>`:''}${u.de.length>1?`<p class="mut">نفس الفكرة بصياغة ثانية:</p>`+u.de.slice(1).map(s=>zeile(s,'n')).join(''):''}</div>`;
+ if(u.k==='s')return`<div class="e">${zeile(u.de[0])}<p>${esc(u.ar)}</p>${u.x?`<details class="sx"><summary>يعني شو؟ اشرحلي</summary><p>${esc(u.x)}</p></details>`:''}${u.u?`<details class="sub"><summary>بالتفصيل: ${u.u.length} جمل</summary>${u.u.map(z=>`<div class="sz">${zeile(z[0],'n')}<p>${esc(z[1])}</p></div>`).join('')}</details>`:''}${u.de.length>1?`<p class="mut">نفس الفكرة بصياغة ثانية:</p>`+u.de.slice(1).map(s=>zeile(s,'n')).join(''):''}</div>`;
  const f=u.f.map((x,i)=>`<div class="form"><small>${FN[i][1]}</small><small class="de">${esc(FN[i][0])}</small>${zeile(x[0],'n')}<p>${esc(x[1])}</p></div>`).join('');
  return`<div class="e">${zeile(titel(u))}<p>${esc(u.ar)}</p><div class="mut">${de(u.inf+' – hat '+u.p)}</div>${auf?f:`<details><summary>7 جمل بهذا الفعل</summary>${f}</details>`}</div>`}
 
@@ -290,13 +291,13 @@ function glossar(b){const R=$('ref'),N=U.filter(u=>u.k==='n').sort((x,y)=>x.w.lo
 /* Übungen: jede liefert {frage, kopf, typ, opt|woerter|paare, richtig, voll:[de,ar]} */
 const andere=(u,f)=>{const g=mix(U.filter(x=>x.k===u.k&&x.t===u.t&&x!==u&&x.ar!==u.ar&&(!f||f(x))));return g.length>2?g:mix(U.filter(x=>x.k===u.k&&x!==u&&x.ar!==u.ar))};
 const wahl=(r,fs,d)=>{const o=[r];for(const f of fs)if(!o.includes(f)&&o.length<4)o.push(f);return{opt:mix(o),r,d}};
-const satzVon=u=>{if(u.k==='s'){const i=Math.random()*u.de.length|0;return[u.de[i],u.ar,i]}if(u.k==='v'){const i=Math.random()*u.f.length|0;return[...u.f[i],i]}return[nomen(u),u.ar,0]};
+const satzVon=u=>{if(u.k==='s'&&u.u&&Math.random()<.6){const z=eins(u.u);return[z[0],z[1],0]}if(u.k==='s'){const i=Math.random()*u.de.length|0;return[u.de[i],u.ar,i]}if(u.k==='v'){const i=Math.random()*u.f.length|0;return[...u.f[i],i]}return[nomen(u),u.ar,0]};
 const arVon=(x,i)=>x.k==='v'?x.f[i][1]:x.ar,deVon=(x,i)=>x.k==='v'?x.f[i][0]:x.k==='s'?eins(x.de):nomen(x);
 const UE={
  bedeutung(u){const[d,a,i]=satzVon(u);return{frage:'شو معناها؟',kopf:zeile(d),...wahl(a,andere(u).map(x=>arVon(x,i)),0),voll:[d,a]}},
  zurueck(u){const[d,a,i]=satzVon(u);return{frage:'كيف بتقولها بالألماني؟',kopf:esc(a),...wahl(d,andere(u).map(x=>deVon(x,i)),1),voll:[d,a]}},
  hoeren(u){if(!ton)return null;const[d,a,i]=satzVon(u);return{frage:'المس السماعة واختر المعنى',kopf:`<button class="sp" style="width:72px;height:72px;margin:auto" data-sag="${esc(d)}" aria-label="استمع">${SP.replace('<svg','<svg style="width:44px;height:44px"')}</button>`,...wahl(a,andere(u).map(x=>arVon(x,i)),0),voll:[d,a]}},
- ordnen(u){if(u.k==='n')return null;const l=(u.k==='s'?u.de:u.f.map(x=>x[0])).filter(s=>{const n=s.split(' ').length;return n>3&&n<10});if(!l.length)return null;const d=eins(l),a=u.k==='s'?u.ar:u.f.find(x=>x[0]===d)[1];return{frage:'رتّب الجملة باللمس',kopf:esc(a),woerter:d.split(' '),r:d,voll:[d,a]}},
+ ordnen(u){if(u.k==='n')return null;const l=(u.k==='s'?[...u.de,...(u.u||[]).map(z=>z[0])]:u.f.map(x=>x[0])).filter(s=>{const n=s.split(' ').length;return n>3&&n<10});if(!l.length)return null;const d=eins(l),a=u.k==='s'?((u.u||[]).find(z=>z[0]===d)||[0,u.ar])[1]:u.f.find(x=>x[0]===d)[1];return{frage:'رتّب الجملة باللمس',kopf:esc(a),woerter:d.split(' '),r:d,voll:[d,a]}},
  gleich(u){if(u.k!=='s'||u.de.length<2)return null;const[a,b]=mix(u.de);return{frage:'أي جملة بتعطي نفس الفكرة؟',kopf:zeile(a),...wahl(b,andere(u).map(x=>eins(x.de)),1),voll:[b,u.ar]}},
  partner(u){if(u.k!=='v')return null;return{frage:'أي فعل بيناسب هالمعنى؟',kopf:`${de(u.o+' …')}<div style="font-size:18px;font-weight:500">${esc(u.ar)}</div>`,...wahl(u.inf,andere(u,x=>x.o!==u.o).map(x=>x.inf),1),voll:[u.o+' '+u.inf,u.ar]}},
  luecke(u){if(u.k!=='v'||u.p===u.inf)return null;const f=eins([1,2,4,6]),s=u.f[f][0],i=s.lastIndexOf(u.p);return{frage:'أي صيغة صحيحة للفراغ؟',kopf:de(s.slice(0,i)+'____'+s.slice(i+u.p.length))+`<div style="font-size:17px;font-weight:500">${esc(u.f[f][1])}</div>`,...wahl(u.p,[u.inf,u.zu,...andere(u).map(x=>x.p)],1),voll:u.f[f]}},
