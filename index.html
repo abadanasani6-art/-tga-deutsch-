@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>TGA Deutsch Trainer</title>
+<meta name="claude:search" content="An interactive German trainer for building-services (TGA/HVAC) planners and architects, with Arabic translations. The learner taps through cards and quizzes on ventilation, heating, plumbing, compressed air, CAD, tendering, site work and the HOAI phases, and looks up sentences, verbs and nouns. Yellow building section with coloured pipes; vocabulary app, flashcards, Fachdeutsch.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffcb05"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161719);--ink:light-dark(#17181a,#f3f1ea);--soft:light-dark(#f3f2ee,#232528);--line:light-dark(#d9d7d0,#3a3d41);--mut:light-dark(#5b5d61,#b0b1b3);--gelb:light-dark(#ffcb05,#f0bd00);--rot:light-dark(#c8201c,#ff7a70);--blau:light-dark(#0b57c4,#7db4ff);--gut:light-dark(#0f7a43,#5fd294);--btn:light-dark(#17181a,#f3f1ea);--btnt:light-dark(#fff,#17181a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Arabic","Segoe UI",Roboto,Tahoma,sans-serif;overflow-x:clip;padding-bottom:84px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+.w{max-width:760px;margin:auto;padding-inline:16px}
+h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.2;font-weight:700}h2{font-size:23px;line-height:1.3}
+.de{direction:ltr;unicode-bidi:isolate;text-align:left;font-family:Roboto,"Segoe UI","Noto Sans",sans-serif;display:block}
+.mut{color:var(--mut)}[hidden]{display:none!important}
+.go{background:var(--btn);color:var(--btnt);border-radius:10px;padding:12px 20px;font-weight:700;font-size:17px;width:100%}
+.go.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--gelb);color:#17181a}
+.hero .w{padding-top:18px}
+.hero svg{display:block;width:100%;height:auto;max-width:560px;margin:8px auto 0;direction:ltr}
+.hero g[data-t]{cursor:pointer}.hero g[data-t]:hover .hit,.hero g[data-t]:focus-visible .hit{stroke:#17181a;stroke-width:3}
+.hero text{font:600 13.5px Roboto,"Segoe UI",sans-serif;fill:#17181a}
+.stand{padding-block:20px;display:grid;gap:14px}
+.stand dl{display:flex;gap:8px 28px;flex-wrap:wrap;margin:0}.stand dt{color:var(--mut);font-size:14px}.stand dd{margin:0;font-size:26px;font-weight:700;line-height:1.2}
+.top{display:grid;grid-template-columns:minmax(0,1fr);border-top:2px solid var(--ink);margin-top:10px}
+.top button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;text-align:start;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.top b{font-size:17px}.top .de{font-size:14px;text-align:right;color:var(--mut)}
+.bar{grid-column:1/-1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--gut)}
+@media(min-width:680px){.top{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
+</style>
+<main id="heim">
+<section class="hero"><div class="w">
+<h1>ألمانية الـTGA</h1>
+<p>المس جزءاً من المبنى وابدأ التدريب على جمله.</p>
+<svg viewBox="0 0 360 330" role="group" aria-label="مقطع مبنى فيه أنظمة TGA">
+<path d="M0 262h360v68H0z" fill="#8a5a2b"/><path d="M0 262h360v5H0z" fill="#6d4520"/>
+<g data-t="bau" tabindex="0" role="button" aria-label="Baustelle"><rect class="hit" x="4" y="62" width="62" height="200" fill="#ffe37a" rx="4"/>
+<path d="M18 262V96M18 96h46M18 96l12-14h20M56 96v34" stroke="#17181a" stroke-width="4" fill="none"/><path d="M18 120l0 0M12 262h14M18 130l8-14M18 160l8-14M18 190l8-14" stroke="#17181a" stroke-width="2"/><path d="M48 130h16v12H48z" fill="#c8201c"/>
+<circle cx="44" cy="214" r="7" fill="#f2b98a"/><path d="M35 212a9 9 0 0118 0z" fill="#fff" stroke="#17181a"/><path d="M36 224h16v20H36z" fill="#e86a10"/><path d="M38 244h5v18h-5zM46 244h5v18h-5z" fill="#17181a"/><text x="7" y="78">Baustelle</text></g>
+<path d="M74 74h276v248H74z" fill="#fff"/>
+<g data-t="luft" tabindex="0" role="button" aria-label="Lüftung"><rect class="hit" x="92" y="26" width="118" height="46" rx="4" fill="#d9ecff"/><path d="M98 48h44v20H98zM146 48h58v20h-58z" fill="#9fb2c2" stroke="#17181a" stroke-width="2"/><circle cx="120" cy="58" r="7" fill="#fff" stroke="#17181a" stroke-width="2"/><path d="M120 51v14M113 58h14" stroke="#17181a" stroke-width="2"/><path d="M152 66l10-16 10 16 10-16 10 16" stroke="#0b57c4" stroke-width="2.5" fill="none"/><text x="98" y="42">Lüftung</text></g>
+<g data-t="kaelte" tabindex="0" role="button" aria-label="Kälte und Klima"><rect class="hit" x="222" y="26" width="112" height="46" rx="4" fill="#c5f0f2"/><path d="M228 48h100v20H228z" fill="#e8eef0" stroke="#17181a" stroke-width="2"/><g fill="none" stroke="#0a7f8a" stroke-width="3"><circle cx="246" cy="58" r="6"/><circle cx="278" cy="58" r="6"/><circle cx="310" cy="58" r="6"/></g><text x="228" y="42">Kälte, Klima</text></g>
+<g data-t="cad" tabindex="0" role="button" aria-label="Nova und CAD"><rect class="hit" x="80" y="80" width="106" height="82" fill="#f3f2ee"/><path d="M92 120h44v27H92z" fill="#17181a"/><path d="M97 125h34v17H97z" fill="#7db4ff"/><path d="M101 138v-9h12v5h14v4z" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M110 147h8v5h-8zM84 152h94v4H84z" fill="#17181a"/><path d="M148 138h22v14h-22z" fill="#e86a10"/><text x="86" y="98">Nova, CAD</text></g>
+<g data-t="heiz" tabindex="0" role="button" aria-label="Heizung"><rect class="hit" x="218" y="80" width="126" height="82" fill="#ffe3df"/><path d="M286 102h48v24h-48z" fill="#bfe3ff" stroke="#17181a" stroke-width="2"/><path d="M286 133h48v20h-48z" fill="#fff" stroke="#17181a" stroke-width="2"/><path d="M294 134v18M302 134v18M310 134v18M318 134v18M326 134v18" stroke="#17181a" stroke-width="2"/><path d="M218 140h68" stroke="#c8201c" stroke-width="4"/><path d="M218 149h68" stroke="#0b57c4" stroke-width="4"/><text x="224" y="98">Heizung</text></g>
+<g data-t="buero" tabindex="0" role="button" aria-label="Büro"><rect class="hit" x="80" y="168" width="106" height="84" fill="#e9e4ff"/><circle cx="112" cy="208" r="8" fill="#c98d5e"/><circle cx="154" cy="208" r="8" fill="#f2b98a"/><path d="M101 240v-14a11 9 0 0122 0v14z" fill="#0b57c4"/><path d="M143 240v-14a11 9 0 0122 0v14z" fill="#0f7a43"/><path d="M88 236h90v5H88z" fill="#17181a"/><text x="86" y="187">Büro</text></g>
+<g data-t="san" tabindex="0" role="button" aria-label="Sanitär"><rect class="hit" x="218" y="168" width="126" height="84" fill="#dcf3e4"/><path d="M296 202h34v7a17 13 0 01-34 0z" fill="#fff" stroke="#17181a" stroke-width="2"/><path d="M313 202v-9h-8" stroke="#17181a" stroke-width="3" fill="none"/><path d="M252 206h10v18h-10zM262 224h22a11 12 0 01-22 6z" fill="#fff" stroke="#17181a" stroke-width="2"/><path d="M313 222v22H218M268 236v8" stroke="#7a4b1e" stroke-width="5" fill="none"/><text x="224" y="187">Sanitär</text></g>
+<g data-t="brand" tabindex="0" role="button" aria-label="Brandschutz"><rect class="hit" x="190" y="74" width="24" height="182" fill="#e6e3da"/><path d="M196 74v182" stroke="#0b57c4" stroke-width="4"/><path d="M202 74v182" stroke="#c8201c" stroke-width="4"/><path d="M208 74v182" stroke="#7a4b1e" stroke-width="4"/><path d="M190 161h24v8h-24zM190 251h24v8h-24z" fill="#c8201c"/></g>
+<path d="M74 74h276M74 165h116M214 165h136M74 256h116M214 256h136M74 322h276M77 74v248M347 74v248" stroke="#17181a" stroke-width="6"/>
+<g data-t="druck" tabindex="0" role="button" aria-label="Druckluft"><rect class="hit" x="82" y="262" width="122" height="56" fill="#fff0c9"/><rect x="90" y="288" width="58" height="20" rx="10" fill="#0b57c4"/><path d="M104 280h22v9h-22z" fill="#17181a"/><path d="M98 308v6M140 308v6M148 298h20v-14h30" stroke="#17181a" stroke-width="3" fill="none"/><circle cx="178" cy="300" r="8" fill="#fff" stroke="#17181a" stroke-width="2"/><path d="M178 300l4-5" stroke="#c8201c" stroke-width="2"/><text x="86" y="277">Druckluft</text></g>
+<g data-t="msr" tabindex="0" role="button" aria-label="MSR und Elektro"><rect class="hit" x="212" y="262" width="131" height="56" fill="#e4e8ec"/><path d="M284 266h50v48h-50z" fill="#9fb2c2" stroke="#17181a" stroke-width="2"/><path d="M309 266v48" stroke="#17181a" stroke-width="2"/><circle cx="294" cy="276" r="3" fill="#0f7a43"/><circle cx="303" cy="276" r="3" fill="#c8201c"/><path d="M212 300h72" stroke="#17181a" stroke-width="2" stroke-dasharray="5 3"/><text x="218" y="283">MSR</text></g>
+</svg></div></section>
+<section class="w stand">
+<dl id="zahl"></dl>
+<button class="go" id="tour">ابدأ جولة اليوم</button>
+<p class="mut" id="tourinfo"></p>
+</section>
+<section class="w"><h2>كل المواضيع</h2><div class="top" id="themen"></div></section>
+</main>
+
+<style>
+#thema .kopf{padding-block:16px;border-bottom:2px solid var(--ink)}
+.kopf h2{font-size:28px}.zur{padding:0;font-weight:500;color:var(--blau)}
+.wahl{display:grid;gap:10px;padding-block:18px}
+@media(min-width:560px){.wahl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lst{border-top:1px solid var(--line)}
+.e{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.z{display:grid;grid-template-columns:44px minmax(0,1fr);direction:ltr;gap:6px;align-items:center}
+.z .de{font-weight:600;font-size:17px;line-height:1.4}.z.n .de{font-weight:400;font-size:16px}
+.sp{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--blau)}.sp svg{width:22px;height:22px;fill:currentColor}
+.nosp .sp{visibility:hidden;width:0}.nosp .z{grid-template-columns:0 minmax(0,1fr);gap:0}
+.e details summary{cursor:pointer;color:var(--blau);min-height:44px;display:flex;align-items:center;font-weight:500}
+.art-der{color:var(--blau)}.art-die{color:var(--rot)}.art-das{color:var(--gut)}
+.reihe{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.chip{flex:none;border-radius:22px;padding:0 16px;background:var(--soft)}.chip[aria-pressed=true]{background:var(--btn);color:var(--btnt)}
+</style>
+<main id="thema" class="w" hidden></main>
+
+<style>
+#phasen .kopf{padding-block:18px}
+.ph{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 12px;border-top:2px solid var(--ink);padding-block:14px;direction:rtl}
+.ph>strong{font:700 44px/1 Roboto,"Segoe UI",sans-serif;text-align:center}
+.ph h3{font-size:19px;line-height:1.35}.ph h3+.de{text-align:right;color:var(--mut)}
+.pz{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:10px;align-items:center;margin-block:6px}.pz i{display:block;height:14px;background:var(--gelb);border-radius:2px}
+.ph details{grid-column:1/-1}.ph summary{min-height:44px;display:flex;align-items:center;color:var(--blau);cursor:pointer;font-weight:500}
+</style>
+<main id="phasen" class="w" hidden>
+<div class="kopf"><h2>مراحل العمل التسع</h2><p class="mut">الشريط يبيّن نسبة كل مرحلة من أتعاب الخدمات الأساسية للـTGA حسب HOAI § 55.</p></div>
+<button class="go" id="phquiz">تمرين: هذا العمل لأي مرحلة؟</button>
+<div id="phl" style="margin-top:18px"></div>
+</main>
+
+<style>
+#suche .kopf{padding-top:18px}
+input[type=search]{width:100%;font:inherit;font-size:17px;min-height:50px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 14px;margin-top:10px}
+select{font:inherit;font-size:16px;min-height:46px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);padding:0 12px}
+</style>
+<main id="suche" class="w" hidden>
+<div class="kopf"><h2>القاموس</h2><input type="search" id="q" placeholder="ابحث بالألماني أو بالعربي" aria-label="بحث" autocomplete="off"></div>
+<div class="reihe" id="arten"></div>
+<select id="tsel" aria-label="الموضوع"></select>
+<p class="mut" id="treffer" style="padding-block:10px"></p>
+<div class="lst" id="erg"></div>
+<button class="go alt" id="mehr" style="margin-block:16px">أظهر المزيد</button>
+</main>
+
+<style>
+#lauf{position:fixed;inset:0;background:var(--bg);z-index:5;overflow-y:auto;overscroll-behavior:contain}
+#lauf .w{min-height:100%;display:flex;flex-direction:column;gap:14px;padding-block:10px 18px}
+.oben{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}
+.oben .bar{grid-column:auto;margin:0;height:10px}.oben .bar i{background:var(--gelb);transition:width .25s}
+.x{font-size:26px;line-height:1}
+#karte{flex:1;display:grid;align-content:start;gap:14px}
+.frage{font-weight:500;color:var(--mut)}
+.gross{background:var(--gelb);color:#17181a;border-radius:14px;padding:20px 16px;font-size:23px;line-height:1.45;font-weight:600}
+.gross .sp{color:#17181a}.gross .z .de{font-size:23px}
+.opt{display:grid;gap:10px}.opt button{border:2px solid var(--line);border-radius:12px;padding:11px 14px;text-align:start;font-size:17px;line-height:1.45;min-height:54px}
+.opt .de{font-weight:500}.opt .ja{border-color:var(--gut);box-shadow:inset 0 0 0 1px var(--gut)}.opt .nein{border-color:var(--rot);box-shadow:inset 0 0 0 1px var(--rot)}.opt button:disabled{cursor:default;color:var(--ink)}
+.drei{grid-template-columns:repeat(3,minmax(0,1fr));direction:ltr}.drei button{text-align:center;font:700 22px Roboto,"Segoe UI",sans-serif}
+.neun{grid-template-columns:repeat(3,minmax(0,1fr));direction:ltr}.neun button{text-align:center;font:700 26px Roboto,"Segoe UI",sans-serif}
+.paar{grid-template-columns:repeat(2,minmax(0,1fr));direction:ltr}.paar button{font-size:16px;overflow-wrap:break-word;hyphens:auto}.paar .an{border-color:var(--ink);background:var(--soft)}.paar .weg{opacity:.4}
+.satz{min-height:112px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;direction:ltr;padding-bottom:12px}
+.wort{border:2px solid var(--line);border-radius:10px;padding:6px 13px;font:500 17px Roboto,"Segoe UI",sans-serif;background:var(--bg)}.wort:disabled{opacity:.2}
+.bank{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.urteil{position:sticky;bottom:0;background:var(--bg);border-top:3px solid var(--gut);padding-top:12px;display:grid;gap:6px}.urteil.f{border-color:var(--rot)}
+.urteil h3{color:var(--gut);font-size:19px}.urteil.f h3{color:var(--rot)}
+.form{border-bottom:1px solid var(--line);padding-bottom:8px}.form small{font-size:14px;color:var(--mut)}
+nav{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:3;display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;max-width:220px;min-height:62px;font-size:14px;color:var(--mut);display:grid;justify-items:center;align-content:center;gap:2px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}nav [aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 4px 0 var(--gelb)}
+</style>
+<div id="lauf" hidden role="dialog" aria-label="تمرين"><div class="w">
+<div class="oben"><button class="x" id="zu" aria-label="إغلاق">×</button><div class="bar"><i id="fort"></i></div><bdi id="nr" class="mut" dir="ltr"></bdi></div>
+<div id="karte"></div><div id="fuss"></div></div></div>
+<nav>
+<button data-v="heim"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12zM9 21v-7h6v7"/></svg>تدريب</button>
+<button data-v="phasen"><svg viewBox="0 0 24 24"><path d="M4 20v-5M10 20v-9M16 20V8M22 20V4"/></svg>المراحل</button>
+<button data-v="suche"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>القاموس</button>
+</nav>
+<script>
+{
+const T={luft:['Lüftung','التهوية'],heiz:['Heizung','التدفئة'],san:['Sanitär','الصحية ومياه الشرب والصرف'],druck:['Druckluft und Gas','الهواء المضغوط والغاز'],kaelte:['Kälte und Klima','التبريد والتكييف'],msr:['MSR und Elektro','التحكم والكهرباء'],cad:['Nova, CAD und BIM','الرسم على Nova و CAD'],lph:['Leistungsphasen und HOAI','مراحل العمل والتكاليف'],ava:['Ausschreibung, LV, FLB, California','المناقصات وجداول الكميات'],herst:['Hersteller, Angebote, Vergabe','الشركات والعروض والترسية'],arch:['Architekt und Koordination','التنسيق مع المعماري'],brand:['Brandschutz, Schallschutz, Dämmung','الحريق والصوت والعزل'],bau:['Baustelle und Begehung','الموقع والجولات والتركيب'],buero:['Büro, Kollegen, E-Mail','المكتب والزملاء والإيميل'],abn:['Abnahme und Inbetriebnahme','الاستلام والتشغيل والعيوب']};
+const FN=[['Präsens','يحدث الآن'],['Perfekt','تم وانتهى'],['Passiv mit müssen','يجب أن يتم'],['Höfliche Bitte','طلب مهذب'],['Nebensatz mit „sobald“','بمجرد أن: الفعل في النهاية'],['Infinitiv mit „zu“','تذكير'],['Passiv Präteritum','لم يتم بعد']];
+const LPH=[{"n": 1, "de": "Grundlagenermittlung", "ar": "تحديد الأسس", "pc": 2}, {"n": 2, "de": "Vorplanung", "ar": "التخطيط الأولي", "pc": 9}, {"n": 3, "de": "Entwurfsplanung", "ar": "التخطيط التصميمي", "pc": 17}, {"n": 4, "de": "Genehmigungsplanung", "ar": "تخطيط الترخيص", "pc": 2}, {"n": 5, "de": "Ausführungsplanung", "ar": "التخطيط التنفيذي", "pc": 22}, {"n": 6, "de": "Vorbereitung der Vergabe", "ar": "التحضير لترسية العقد", "pc": 7}, {"n": 7, "de": "Mitwirkung bei der Vergabe", "ar": "المشاركة في ترسية العقد", "pc": 5}, {"n": 8, "de": "Objektüberwachung und Dokumentation", "ar": "الإشراف على التنفيذ والتوثيق", "pc": 35}, {"n": 9, "de": "Objektbetreuung", "ar": "متابعة المبنى بعد الإنجاز", "pc": 1}];
+const TAGE=[0,1,3,7,16,35,80];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const de=(s,c='')=>`<span class="de ${c}" lang="de">${esc(s)}</span>`;
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},eins=a=>a[Math.random()*a.length|0];
+const heute=()=>{const d=new Date;return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const LS='tga-deutsch-1';
+let U=[],ID={},S={},sicht='heim',thema=null;
+try{S=JSON.parse(localStorage.getItem(LS))||{}}catch(e){}
+/* S[id]=[Stufe, Tag, Zeitstempel in s] */
+
+/* Speichern: Browser + privates Dokument des Nutzers */
+let ref=null,timer=0,offen=false;
+const lokal=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const misch=r=>{let neu=false;for(const k in r)if(Array.isArray(r[k])&&(!S[k]||r[k][2]>S[k][2])){S[k]=[...r[k]];neu=true}return neu};
+async function sync(){if(!ref||offen)return;offen=true;try{const s=await ref.get();if(s.exists&&misch(s.data().s||{}))lokal();if(Object.keys(S).length)await ref.set({s:S})}catch(e){}offen=false}
+const sichern=()=>{lokal();clearTimeout(timer);timer=setTimeout(sync,2500)};
+if(self.claude)(async()=>{try{const[db,us]=await Promise.all([claude.use('db'),claude.use('user')]);const id=us&&await us.id();if(!db||!id)return;ref=db.doc('data/users/'+id+'/stand');await sync();if(sicht==='heim')heim()}catch(e){}})();
+addEventListener('visibilitychange',()=>{if(document.hidden)sync()});
+
+/* Ton */
+let tts=null,ton=false;document.body.classList.add('nosp');
+const tonAn=()=>{ton=true;document.body.classList.remove('nosp')};
+const stimme=()=>{try{return speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang))}catch(e){}};
+if(stimme())tonAn();try{speechSynthesis.addEventListener('voiceschanged',()=>stimme()&&tonAn())}catch(e){}
+if(self.claude)(async()=>{try{tts=await claude.use('tts');if(tts)tonAn()}catch(e){}})();
+function browserStimme(s){const v=stimme();if(!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.voice=v;u.lang='de-DE';u.rate=.88;speechSynthesis.speak(u)}
+function sag(s){if(stimme())return browserStimme(s);if(tts)tts.speak(s,{language:'de',rate:.88}).catch(e=>{if(e&&e.code==='not_granted'){tts=null;ton=false;document.body.classList.add('nosp')}})}
+const SP='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM15 8.5a4 4 0 010 7v-2a2 2 0 000-3zM15 4.5a8 8 0 010 15v-2a6 6 0 000-11z"/></svg>';
+const zeile=(s,c='')=>`<div class="z ${c}"><button class="sp" data-sag="${esc(s)}" aria-label="استمع">${SP}</button>${de(s)}</div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sag]');if(b){e.stopPropagation();sag(b.dataset.sag)}},true);
+
+/* Inhalt einer Einheit */
+const saetze=u=>u.k==='s'?u.de.length:u.k==='v'?u.f.length:0;
+const nomen=u=>u.a+' '+u.w;
+const titel=u=>u.k==='n'?nomen(u):u.k==='v'?u.o+' '+u.inf:u.de[0];
+function eintrag(u,auf){
+ if(u.k==='n')return`<div class="e"><div class="z"><button class="sp" data-sag="${esc(nomen(u))}" aria-label="استمع">${SP}</button><span class="de" lang="de"><span class="art-${u.a}">${u.a}</span> ${esc(u.w)}</span></div><p>${esc(u.ar)}</p>${u.pl?`<div class="mut">${de(u.pl)}</div>`:''}</div>`;
+ if(u.k==='s')return`<div class="e">${zeile(u.de[0])}<p>${esc(u.ar)}</p>${u.de.length>1?`<p class="mut">نفس الفكرة بصياغة ثانية:</p>`+u.de.slice(1).map(s=>zeile(s,'n')).join(''):''}</div>`;
+ const f=u.f.map((x,i)=>`<div class="form"><small>${FN[i][1]}</small><small class="de">${esc(FN[i][0])}</small>${zeile(x[0],'n')}<p>${esc(x[1])}</p></div>`).join('');
+ return`<div class="e">${zeile(titel(u))}<p>${esc(u.ar)}</p><div class="mut">${de(u.inf+' – hat '+u.p)}</div>${auf?f:`<details><summary>7 جمل بهذا الفعل</summary>${f}</details>`}</div>`}
+
+/* Ansichten */
+const stand=l=>{let g=0;for(const u of l)if(S[u.id]&&S[u.id][0]>0)g++;return g};
+const faellig=u=>S[u.id]&&S[u.id][1]<=heute();
+function zeig(v){sicht=v;for(const i of['heim','thema','phasen','suche'])$(i).hidden=i!==v;document.querySelectorAll('nav button').forEach(b=>{const an=b.dataset.v===(v==='thema'?'heim':v);an?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});scrollTo(0,0)}
+function heim(){
+ const g=U.filter(u=>S[u.id]&&S[u.id][0]>0),ges=U.reduce((a,u)=>a+saetze(u),0),f=U.filter(faellig).length;
+ $('zahl').innerHTML=[['جمل تدربت عليها',g.reduce((a,u)=>a+saetze(u),0)+' / '+ges],['أسماء',g.filter(u=>u.k==='n').length+' / '+U.filter(u=>u.k==='n').length],['أفعال',g.filter(u=>u.k==='v').length+' / '+U.filter(u=>u.k==='v').length]].map(x=>`<div><dt>${x[0]}</dt><dd><bdi dir="ltr">${x[1]}</bdi></dd></div>`).join('');
+ $('tourinfo').textContent=f?`عندك ${f} للمراجعة اليوم، ومعها شي جديد.`:'خليط جديد من كل المواضيع، حوالي 5 دقائق.';
+ $('themen').innerHTML=Object.keys(T).map(t=>{const l=U.filter(u=>u.t===t),p=Math.round(stand(l)/l.length*100);return`<button data-t="${t}"><span><b>${T[t][1]}</b>${de(T[t][0])}</span><bdi dir="ltr">${p} %</bdi><span class="bar"><i style="width:${p}%"></i></span></button>`}).join('')}
+function themaAuf(t){thema=t;const l=U.filter(u=>u.t===t);
+ $('thema').innerHTML=`<div class="kopf"><button class="zur" id="zurueck">→ كل المواضيع</button><h2>${T[t][1]}</h2><div class="mut">${de(T[t][0])}</div></div>
+ <div class="wahl"><button class="go" data-s="alle">ابدأ التدريب</button><button class="go alt" data-s="s">جمل بأكثر من صياغة</button><button class="go alt" data-s="v">أفعال وجملها</button><button class="go alt" data-s="n">أسماء مع der, die, das</button></div>
+ <div class="reihe" id="tart">${[['s','جمل'],['v','أفعال'],['n','أسماء']].map(x=>`<button class="chip" data-k="${x[0]}" aria-pressed="${x[0]==='s'}">${x[1]} (${l.filter(u=>u.k===x[0]).length})</button>`).join('')}</div><div class="lst" id="tl"></div>`;
+ const f=k=>$('tl').innerHTML=l.filter(u=>u.k===k).map(u=>eintrag(u)).join('');f('s');
+ $('zurueck').onclick=()=>{heim();zeig('heim')};
+ $('tart').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$('tart').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));f(b.dataset.k)};
+ $('thema').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>start(b.dataset.s==='alle'?l:l.filter(u=>u.k===b.dataset.s)));
+ zeig('thema')}
+function phasen(){$('phl').innerHTML=LPH.map(p=>`<section class="ph"><strong>${p.n}</strong><div><h3>${p.ar}</h3>${de(p.de)}<div class="pz"><span><i style="width:${p.pc/35*100}%"></i></span><bdi dir="ltr">${p.pc} %</bdi></div></div><details ${p.n===1?'open':''}><summary>شو منعمل بهالمرحلة؟</summary>${U.filter(u=>u.l===p.n).map(u=>eintrag(u)).join('')}</details></section>`).join('')}
+let art='',max=40;const norm=s=>s.toLowerCase().replace(/[\u064b-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
+const text=u=>u._||(u._=norm([titel(u),u.ar,u.pl||'',...(u.de||[]),...(u.f||[]).flat()].join(' ')));
+function suche(){const q=norm($('q').value.trim()),t=$('tsel').value,l=U.filter(u=>(!art||u.k===art)&&(!t||u.t===t)&&(!q||text(u).includes(q)));
+ if(q)l.sort((a,b)=>norm(titel(b)).includes(q)-norm(titel(a)).includes(q));
+ $('treffer').textContent=l.length?`${l.length} نتيجة`:'ما في نتيجة. جرّب كلمة أقصر.';$('erg').innerHTML=l.slice(0,max).map(u=>eintrag(u)).join('');$('mehr').hidden=l.length<=max}
+$('arten').innerHTML=[['','الكل'],['s','جمل'],['v','أفعال'],['n','أسماء']].map(x=>`<button class="chip" data-k="${x[0]}" aria-pressed="${!x[0]}">${x[1]}</button>`).join('');
+$('arten').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;art=b.dataset.k;max=40;$('arten').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));suche()};
+$('tsel').innerHTML='<option value="">كل المواضيع</option>'+Object.keys(T).map(t=>`<option value="${t}">${T[t][1]}</option>`).join('');
+$('tsel').onchange=$('q').oninput=()=>{max=40;suche()};$('mehr').onclick=()=>{max+=40;suche()};
+
+/* Übungen: jede liefert {frage, kopf, typ, opt|woerter|paare, richtig, voll:[de,ar]} */
+const andere=(u,f)=>{const g=mix(U.filter(x=>x.k===u.k&&x.t===u.t&&x!==u&&x.ar!==u.ar&&(!f||f(x))));return g.length>2?g:mix(U.filter(x=>x.k===u.k&&x!==u&&x.ar!==u.ar))};
+const wahl=(r,fs,d)=>{const o=[r];for(const f of fs)if(!o.includes(f)&&o.length<4)o.push(f);return{opt:mix(o),r,d}};
+const satzVon=u=>{if(u.k==='s'){const i=Math.random()*u.de.length|0;return[u.de[i],u.ar,i]}if(u.k==='v'){const i=Math.random()*u.f.length|0;return[...u.f[i],i]}return[nomen(u),u.ar,0]};
+const arVon=(x,i)=>x.k==='v'?x.f[i][1]:x.ar,deVon=(x,i)=>x.k==='v'?x.f[i][0]:x.k==='s'?eins(x.de):nomen(x);
+const UE={
+ bedeutung(u){const[d,a,i]=satzVon(u);return{frage:'شو معناها؟',kopf:zeile(d),...wahl(a,andere(u).map(x=>arVon(x,i)),0),voll:[d,a]}},
+ zurueck(u){const[d,a,i]=satzVon(u);return{frage:'كيف بتقولها بالألماني؟',kopf:esc(a),...wahl(d,andere(u).map(x=>deVon(x,i)),1),voll:[d,a]}},
+ hoeren(u){if(!ton)return null;const[d,a,i]=satzVon(u);return{frage:'المس السماعة واختر المعنى',kopf:`<button class="sp" style="width:72px;height:72px;margin:auto" data-sag="${esc(d)}" aria-label="استمع">${SP.replace('<svg','<svg style="width:44px;height:44px"')}</button>`,...wahl(a,andere(u).map(x=>arVon(x,i)),0),voll:[d,a]}},
+ ordnen(u){if(u.k==='n')return null;const l=(u.k==='s'?u.de:u.f.map(x=>x[0])).filter(s=>{const n=s.split(' ').length;return n>3&&n<10});if(!l.length)return null;const d=eins(l),a=u.k==='s'?u.ar:u.f.find(x=>x[0]===d)[1];return{frage:'رتّب الجملة باللمس',kopf:esc(a),woerter:d.split(' '),r:d,voll:[d,a]}},
+ gleich(u){if(u.k!=='s'||u.de.length<2)return null;const[a,b]=mix(u.de);return{frage:'أي جملة بتعطي نفس الفكرة؟',kopf:zeile(a),...wahl(b,andere(u).map(x=>eins(x.de)),1),voll:[b,u.ar]}},
+ partner(u){if(u.k!=='v')return null;return{frage:'أي فعل بيناسب هالمعنى؟',kopf:`${de(u.o+' …')}<div style="font-size:18px;font-weight:500">${esc(u.ar)}</div>`,...wahl(u.inf,andere(u,x=>x.o!==u.o).map(x=>x.inf),1),voll:[u.o+' '+u.inf,u.ar]}},
+ luecke(u){if(u.k!=='v'||u.p===u.inf)return null;const f=eins([1,2,4,6]),s=u.f[f][0],i=s.lastIndexOf(u.p);return{frage:'أي صيغة صحيحة للفراغ؟',kopf:de(s.slice(0,i)+'____'+s.slice(i+u.p.length))+`<div style="font-size:17px;font-weight:500">${esc(u.f[f][1])}</div>`,...wahl(u.p,[u.inf,u.zu,...andere(u).map(x=>x.p)],1),voll:u.f[f]}},
+ umbau(u){if(u.k!=='v')return null;const z=1+Math.random()*6|0;return{frage:`حوّل الجملة إلى: ${FN[z][1]}`,kopf:zeile(u.f[0][0])+`<small class="de" style="font-size:15px;font-weight:500">→ ${esc(FN[z][0])}</small>`,...wahl(u.f[z][0],mix(u.f.filter((x,i)=>i&&i!==z).map(x=>x[0])),1),voll:u.f[z]}},
+ artikel(u){if(u.k!=='n')return null;return{frage:'شو الـArtikel؟',kopf:de(u.w)+`<div style="font-size:17px;font-weight:500">${esc(u.ar)}</div>`,opt:['der','die','das'],r:u.a,d:1,css:'drei',voll:[nomen(u)+(u.pl?', '+u.pl:''),u.ar]}},
+ paare(u){if(u.k!=='n')return null;const l=[u];for(const x of andere(u))if(l.length<4&&!l.some(y=>y.ar===x.ar||y.w===x.w))l.push(x);return{frage:'وصّل كل كلمة بمعناها',paare:l,voll:[nomen(u),u.ar]}},
+ phase(u){const p=LPH[u.l-1];return{frage:'هذا العمل لأي مرحلة؟',kopf:zeile(u.de[0])+`<div style="font-size:16px;font-weight:500">${esc(u.ar)}</div>`,opt:LPH.map(x=>String(x.n)),r:String(u.l),d:1,css:'neun',voll:['LPH '+p.n+' – '+p.de,p.ar]}}};
+const ARTEN={s:['bedeutung','zurueck','gleich','ordnen','hoeren'],v:['partner','bedeutung','luecke','umbau','ordnen','zurueck','hoeren'],n:['artikel','bedeutung','paare','zurueck','hoeren']};
+const baue=(u,n)=>{for(const a of n?[n]:mix(ARTEN[u.k])){const x=UE[a](u);if(x)return{...x,u,a}}};
+
+/* Runde */
+let R=null;
+function start(l,nur){
+ const alt=mix(l.filter(faellig)).slice(0,5),neu=mix(l.filter(u=>!S[u.id])),rest=mix(l.filter(u=>S[u.id]&&!faellig(u)));
+ const nimm=[...alt,...neu.slice(0,Math.max(2,6-alt.length))];for(const u of rest)if(nimm.length<6)nimm.push(u);
+ const P=[];
+ if(nur)mix(l).slice(0,10).forEach(u=>P.push({u,a:nur}));
+ else{const A=[],B=[];nimm.forEach(u=>{const ar=mix(ARTEN[u.k]);if(!S[u.id])A.push({u,a:'lern'});A.push({u,a:ar[0]});B.push({u,a:ar[1]})});
+  /* Karte und erste Übung um zwei Schritte trennen */
+  const L=A.filter(x=>x.a==='lern'),X=A.filter(x=>x.a!=='lern');while(L.length||X.length){P.push(...L.splice(0,2),...X.filter(x=>!L.some(y=>y.u===x.u)).slice(0,2));for(const p of P){const i=X.indexOf(p);if(i>=0)X.splice(i,1)}}P.push(...mix(B))}
+ R={P,i:0,ok:0,falsch:new Set,l,nur};$('lauf').hidden=false;document.body.style.overflow='hidden';schritt()}
+function ende(){$('lauf').hidden=true;document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}if(tts)try{tts.stop()}catch(e){}R=null;sync();if(sicht==='thema')themaAuf(thema);else if(sicht==='heim')heim()}
+$('zu').onclick=ende;
+const fuss=(t,f)=>{$('fuss').innerHTML=`<button class="go" id="weiter">${t}</button>`;$('weiter').onclick=f};
+function schritt(){
+ $('lauf').scrollTop=0;$('fort').style.width=R.i/R.P.length*100+'%';$('nr').textContent=R.i<R.P.length?`${R.i+1} / ${R.P.length}`:'';
+ const K=$('karte');$('fuss').innerHTML='';
+ if(R.i>=R.P.length)return schluss(K);
+ const p=R.P[R.i];
+ if(p.a==='lern'){K.innerHTML=`<p class="frage">${p.u.k==='n'?'كلمة جديدة':p.u.k==='v'?'فعل جديد بسبع جمل':'جملة جديدة'}</p>`+eintrag(p.u,true);fuss('فهمت، كمّل',()=>{R.i++;schritt()});return}
+ const x=UE[p.a](p.u)?{...UE[p.a](p.u),u:p.u,a:p.a}:baue(p.u);
+ K.innerHTML=`<p class="frage">${x.frage}</p>`+(x.kopf?`<div class="gross">${x.kopf}</div>`:'')+'<div id="feld"></div>';
+ const F=$('feld');
+ if(x.opt){F.className='opt '+(x.css||'');F.innerHTML=x.opt.map((o,i)=>`<button data-i="${i}">${x.d&&!x.css?de(o):esc(o)}</button>`).join('');
+  F.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const ok=x.opt[b.dataset.i]===x.r;F.querySelectorAll('button').forEach((c,i)=>{c.disabled=true;if(x.opt[i]===x.r)c.classList.add('ja')});if(!ok)b.classList.add('nein');urteil(ok,x)}}
+ else if(x.woerter)ordnen(F,x);else paaren(F,x)}
+function ordnen(F,x){const w=mix(x.woerter.map((t,i)=>({t,i}))),g=[];F.style.cssText='display:grid;gap:16px';
+ const mal=()=>{F.innerHTML=`<div class="satz">${g.map((k,i)=>`<button class="wort" data-r="${i}">${esc(w[k].t)}</button>`).join('')}</div><div class="bank">${w.map((o,i)=>`<button class="wort" data-w="${i}" ${g.includes(i)?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  if(g.length===w.length)fuss('تحقّق',()=>{const ok=g.map(k=>w[k].t).join(' ')===x.r;F.querySelectorAll('button').forEach(b=>b.disabled=true);F.querySelectorAll('.satz .wort').forEach(b=>b.style.cssText='opacity:1;border-color:var('+(ok?'--gut':'--rot')+')');urteil(ok,x)});else $('fuss').innerHTML=''};
+ F.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.r!=null)g.splice(+b.dataset.r,1);else g.push(+b.dataset.w);mal()};mal()}
+function paaren(F,x){const l=mix(x.paare),r=mix(x.paare);let an=null,n=0,fehl=false;F.className='opt paar';
+ F.innerHTML=l.map((a,i)=>`<button data-u="${a.id}" data-s="l">${de(nomen(a))}</button><button data-u="${r[i].id}" data-s="r" dir="rtl">${esc(r[i].ar)}</button>`).join('');
+ F.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;F.querySelectorAll('.nein').forEach(c=>c.classList.remove('nein'));
+  if(!an||an.dataset.s===b.dataset.s){an&&an.classList.remove('an');an=an===b?null:b;an&&b.classList.add('an');return}
+  if(an.dataset.u===b.dataset.u){for(const c of[an,b]){c.disabled=true;c.classList.add('ja','weg')}n++}else{b.classList.add('nein');an.classList.add('nein');if(an.dataset.u===x.u.id||b.dataset.u===x.u.id)fehl=true}
+  an.classList.remove('an');an=null;if(n===4)urteil(!fehl,x)}}
+function urteil(ok,x){
+ const u=x.u,s=S[u.id]||[0,0,0],erst=!R.falsch.has(u.id);
+ if(!ok){R.falsch.add(u.id);R.z=R.z||{};if((R.z[u.id]=(R.z[u.id]||0)+1)<3)R.P.splice(Math.min(R.P.length,R.i+4),0,{u,a:x.a});S[u.id]=[Math.max(1,s[0]-2),heute(),Date.now()/1e3|0]}
+ else{R.ok++;if(erst&&!(R.h||(R.h={}))[u.id]){R.h[u.id]=1;const n=Math.min(6,s[0]+1);S[u.id]=[n,heute()+TAGE[n],Date.now()/1e3|0]}}
+ sichern();
+ const mehr=u.k==='s'&&x.a!=='phase'?u.de.filter(d=>d!==x.voll[0]).slice(0,2):[];
+ $('fuss').innerHTML=`<div class="urteil ${ok?'':'f'}" role="status"><h3>${ok?'صح':'الجواب الصحيح'}</h3>${zeile(x.voll[0])}<p>${esc(x.voll[1])}</p>${mehr.length?`<p class="mut">وفيك تقول كمان:</p>${mehr.map(m=>zeile(m,'n')).join('')}`:''}${ok?'':'<p class="mut">رح ترجع بعد شوي لتثبت.</p>'}<button class="go" id="weiter">كمّل</button></div>`;
+ $('weiter').onclick=()=>{R.i++;schritt()};$('fuss').scrollIntoView({block:'end'})}
+function schluss(K){const f=[...R.falsch].map(i=>ID[i]),l=R.l,nur=R.nur;
+ K.innerHTML=`<h1>خلصت الجولة</h1><p>${R.ok} إجابة صحيحة.${f.length?' هدول بدهم مراجعة، ورح يرجعوا لوحدهم:':' بدون ولا غلطة.'}</p><div class="lst">${f.map(u=>eintrag(u)).join('')}</div>`;
+ $('fuss').innerHTML='<div style="display:grid;gap:10px"><button class="go" id="noch">جولة ثانية</button><button class="go alt" id="fertig">خلص لليوم</button></div>';$('noch').onclick=()=>start(l,nur);$('fertig').onclick=ende}
+
+/* Start */
+document.querySelectorAll('#heim [data-t]').forEach(g=>{g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();themaAuf(g.dataset.t)}})});
+$('heim').addEventListener('click',e=>{const g=e.target.closest('[data-t]');if(g&&U.length)themaAuf(g.dataset.t)});
+$('tour').onclick=()=>U.length&&start(U);
+$('phquiz').onclick=()=>U.length&&start(U.filter(u=>u.l),'phase');
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b||!U.length)return;const v=b.dataset.v;if(v==='heim')heim();if(v==='phasen'&&!$('phl').children.length)phasen();if(v==='suche')suche();zeig(v)};
+addEventListener('claude:export',e=>e.detail.setRows('#erg',U.map(u=>({Deutsch:titel(u),Arabisch:u.ar,Thema:T[u.t][0],Sätze:(u.de||(u.f||[]).map(x=>x[0])).join(' | '),Plural:u.pl||''}))));
+$('tourinfo').textContent='عم يتحمّل المحتوى…';
+fetch('inhalt.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{U=j;for(const u of U)ID[u.id]=u;heim();zeig('heim')}).catch(()=>{$('tourinfo').textContent='ما تحمّل المحتوى. سكّر الصفحة وافتحها مرة ثانية.'});
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
