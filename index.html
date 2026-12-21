@@ -144,6 +144,7 @@ select{font:inherit;font-size:16px;min-height:46px;width:100%;border:1px solid v
 .bank{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
 .urteil{position:sticky;bottom:0;background:var(--bg);border-top:3px solid var(--gut);padding-top:12px;display:grid;gap:6px}.urteil.f{border-color:var(--rot)}
 .urteil h3{color:var(--gut);font-size:19px}.urteil.f h3{color:var(--rot)}
+.sx summary{min-height:40px;display:flex;align-items:center;cursor:pointer;color:var(--blau);font-weight:500;font-size:15px}.sx p{background:light-dark(#fff6cc,#2e2a17);border-radius:8px;padding:10px 12px;line-height:1.8;margin:0 0 4px}
 .form{border-bottom:1px solid var(--line);padding-bottom:8px}.form small{font-size:14px;color:var(--mut)}
 nav{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:3;display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
 nav button{flex:1;max-width:220px;min-height:62px;font-size:14px;color:var(--mut);display:grid;justify-items:center;align-content:center;gap:2px}
@@ -201,7 +202,7 @@ const nomen=u=>u.a+' '+u.w;
 const titel=u=>u.k==='n'?nomen(u):u.k==='v'?u.o+' '+u.inf:u.de[0];
 function eintrag(u,auf){
  if(u.k==='n')return`<div class="e"><div class="z"><button class="sp" data-sag="${esc(nomen(u))}" aria-label="استمع">${SP}</button><span class="de" lang="de"><span class="art-${u.a}">${u.a}</span> ${esc(u.w)}</span></div><p>${esc(u.ar)}</p>${u.pl?`<div class="mut">${de(u.pl)}</div>`:''}</div>`;
- if(u.k==='s')return`<div class="e">${zeile(u.de[0])}<p>${esc(u.ar)}</p>${u.de.length>1?`<p class="mut">نفس الفكرة بصياغة ثانية:</p>`+u.de.slice(1).map(s=>zeile(s,'n')).join(''):''}</div>`;
+ if(u.k==='s')return`<div class="e">${zeile(u.de[0])}<p>${esc(u.ar)}</p>${u.x?`<details class="sx"><summary>يعني شو؟ اشرحلي</summary><p>${esc(u.x)}</p></details>`:''}${u.de.length>1?`<p class="mut">نفس الفكرة بصياغة ثانية:</p>`+u.de.slice(1).map(s=>zeile(s,'n')).join(''):''}</div>`;
  const f=u.f.map((x,i)=>`<div class="form"><small>${FN[i][1]}</small><small class="de">${esc(FN[i][0])}</small>${zeile(x[0],'n')}<p>${esc(x[1])}</p></div>`).join('');
  return`<div class="e">${zeile(titel(u))}<p>${esc(u.ar)}</p><div class="mut">${de(u.inf+' – hat '+u.p)}</div>${auf?f:`<details><summary>7 جمل بهذا الفعل</summary>${f}</details>`}</div>`}
 
@@ -304,7 +305,7 @@ function urteil(ok,x){
  else{R.ok++;if(erst&&!(R.h||(R.h={}))[u.id]){R.h[u.id]=1;const n=Math.min(6,s[0]+1);S[u.id]=[n,heute()+TAGE[n],Date.now()/1e3|0]}}
  sichern();
  const mehr=u.k==='s'&&x.a!=='phase'?u.de.filter(d=>d!==x.voll[0]).slice(0,2):[];
- $('fuss').innerHTML=`<div class="urteil ${ok?'':'f'}" role="status"><h3>${ok?'صح':'الجواب الصحيح'}</h3>${zeile(x.voll[0])}<p>${esc(x.voll[1])}</p>${mehr.length?`<p class="mut">وفيك تقول كمان:</p>${mehr.map(m=>zeile(m,'n')).join('')}`:''}${ok?'':'<p class="mut">رح ترجع بعد شوي لتثبت.</p>'}<button class="go" id="weiter">كمّل</button></div>`;
+ $('fuss').innerHTML=`<div class="urteil ${ok?'':'f'}" role="status"><h3>${ok?'صح':'الجواب الصحيح'}</h3>${zeile(x.voll[0])}<p>${esc(x.voll[1])}</p>${mehr.length?`<p class="mut">وفيك تقول كمان:</p>${mehr.map(m=>zeile(m,'n')).join('')}`:''}${u.x?`<details class="sx" open><summary>يعني شو؟</summary><p>${esc(u.x)}</p></details>`:''}${ok?'':'<p class="mut">رح ترجع بعد شوي لتثبت.</p>'}<button class="go" id="weiter">كمّل</button></div>`;
  $('weiter').onclick=()=>{R.i++;schritt()};$('fuss').scrollIntoView({block:'end'})}
 function schluss(K){const f=[...R.falsch].map(i=>ID[i]),l=R.l,nur=R.nur;
  K.innerHTML=`<h1>خلصت الجولة</h1><p>${R.ok} إجابة صحيحة.${f.length?' هدول بدهم مراجعة، ورح يرجعوا لوحدهم:':' بدون ولا غلطة.'}</p><div class="lst">${f.map(u=>eintrag(u)).join('')}</div>`;
