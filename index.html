@@ -204,11 +204,33 @@ addEventListener('visibilitychange',()=>{if(document.hidden)sync()});
 /* Ton */
 let tts=null,ton=false;document.body.classList.add('nosp');
 const tonAn=()=>{ton=true;document.body.classList.remove('nosp')};
-const stimme=()=>{try{return speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang))}catch(e){}};
-if(stimme())tonAn();try{speechSynthesis.addEventListener('voiceschanged',()=>stimme()&&tonAn())}catch(e){}
+/* beste deutsche Stimme: natürliche/neuronale Online-Stimmen zuerst, Roboter-Stimmen zuletzt */
+let stimmeC=null,stimmeN=0;
+const punkte=v=>{const n=(v.name+' '+v.voiceURI).toLowerCase();let p=0;
+ if(/natural|neural|premium|enhanced|verbessert|erweitert|wavenet|studio/.test(n))p+=100;
+ if(/online/.test(n))p+=60;if(/google/.test(n))p+=50;if(v.localService===false||/network/.test(n))p+=40;
+ if(/katja|conrad|seraphina|florian|amala|killian|anna|petra|markus|helena|yannick|viktoria/.test(n))p+=20;
+ if(/^de[-_]de/i.test(v.lang))p+=15;
+ if(/hedda|stefan|compact|espeak|pico|novelty|grandma|grandpa|rocko|shelley|sandy|eddy|reed|flo/.test(n))p-=80;
+ return p};
+const alleStimmen=()=>{try{return speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang))}catch(e){return[]}};
+const stimme=()=>{const l=alleStimmen();if(!l.length)return null;if(stimmeC&&l.length===stimmeN)return stimmeC;
+ stimmeN=l.length;stimmeC=l.slice().sort((a,b)=>punkte(b)-punkte(a))[0];return stimmeC};
+const lokaleStimme=()=>alleStimmen().filter(v=>v.localService!==false).sort((a,b)=>punkte(b)-punkte(a))[0];
+if(stimme())tonAn();try{speechSynthesis.addEventListener('voiceschanged',()=>{stimmeC=null;stimme()&&tonAn()})}catch(e){}
 if(self.claude)(async()=>{try{tts=await claude.use('tts');if(tts)tonAn()}catch(e){}})();
-function browserStimme(s){const v=stimme();if(!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.voice=v;u.lang='de-DE';u.rate=.88;speechSynthesis.speak(u)}
-function sag(s){if(stimme())return browserStimme(s);if(tts)tts.speak(s,{language:'de',rate:.88}).catch(e=>{if(e&&e.code==='not_granted'){tts=null;ton=false;document.body.classList.add('nosp')}})}
+/* Text so umschreiben, wie ein Mensch ihn vorliest */
+const WORT=new Set(['BIM','DIN','ISO','AVA','SEER','NRW','KfW','BAFA','VOB','HOAI','OK']);
+const ERSATZ=[[/\bz\.\s?B\./g,'zum Beispiel'],[/\bbzw\./g,'beziehungsweise'],[/\bca\./g,'circa'],[/\busw\./g,'und so weiter'],[/\bggf\./g,'gegebenenfalls'],[/\bevtl\./g,'eventuell'],[/\binkl\./g,'inklusive'],[/\bzzgl\./g,'zuzüglich'],[/\bd\.\s?h\./g,'das heißt'],[/\bu\.\s?a\./g,'unter anderem'],[/\bbzgl\./g,'bezüglich'],[/\bgem\./g,'gemäß'],[/\bNr\./g,'Nummer'],[/\bHr\./g,'Herr'],[/\bFr\./g,'Frau'],
+ [/\bOK\b/g,'okay'],[/\bGAEB\b/g,'Gäb'],[/\bVOB\b/g,'Fau O Be'],[/\bHOAI\b/g,'Ha O A I'],[/\bLPH\s?(\d)/g,'Leistungsphase $1'],[/\bKW\s?(\d)/g,'Kalenderwoche $1'],[/\bKG\s?(\d{3})/g,'Kostengruppe $1'],
+ [/\b1\s?:\s?(\d+)/g,'1 zu $1'],[/\b((?:DIN|VDI|EN|ISO)\s[^.,;!?]*?\d)-(\d)/g,'$1 Teil $2'],[/(\d)\s?°C/g,'$1 Grad Celsius'],[/(\d)\s?°/g,'$1 Grad'],[/(\d)\s?m³\/h/g,'$1 Kubikmeter pro Stunde'],[/(\d)\s?m³/g,'$1 Kubikmeter'],[/(\d)\s?m²/g,'$1 Quadratmeter'],[/(\d)\s?kW\b/g,'$1 Kilowatt'],[/(\d)\s?mm\b/g,'$1 Millimeter'],[/(\d)\s?cm\b/g,'$1 Zentimeter'],[/(\d)\s?Pa\b/g,'$1 Pascal'],[/(\d)\s?dB\b/g,'$1 Dezibel'],[/\bCO2\b/g,'C O 2'],[/\b(\d)D\b/g,'$1 D'],[/\s\/\s/g,' oder '],[/&/g,' und ']];
+function vorlesbar(s){for(const[a,b]of ERSATZ)s=s.replace(a,b);
+ return s.replace(/\b([A-ZÄÖÜ]{2,5})(s?)\b/g,(m,w,pl)=>WORT.has(w)?m:w.split('').join(' ')+(pl?'s':''))}
+function browserStimme(s,v){v=v||stimme();if(!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(vorlesbar(s));u.voice=v;u.lang=v.lang||'de-DE';
+ u.rate=punkte(v)>=90?.95:.9;u.pitch=1;
+ u.onerror=e=>{if(v.localService===false&&e.error!=='interrupted'&&e.error!=='canceled'){const l=lokaleStimme();if(l&&l!==v)browserStimme(s,l)}};
+ speechSynthesis.speak(u)}
+function sag(s){const v=stimme();if(v&&(punkte(v)>=90||!tts))return browserStimme(s,v);if(tts)return tts.speak(vorlesbar(s),{language:'de',rate:.95}).catch(e=>{if(e&&e.code==='not_granted'){tts=null;if(v)browserStimme(s,v);else{ton=false;document.body.classList.add('nosp')}}});if(v)browserStimme(s,v)}
 const SP='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM15 8.5a4 4 0 010 7v-2a2 2 0 000-3zM15 4.5a8 8 0 010 15v-2a6 6 0 000-11z"/></svg>';
 const zeile=(s,c='')=>`<div class="z ${c}"><button class="sp" data-sag="${esc(s)}" aria-label="استمع">${SP}</button>${de(s)}</div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sag]');if(b){e.stopPropagation();sag(b.dataset.sag)}},true);
